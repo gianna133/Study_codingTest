@@ -1,32 +1,12 @@
 const fs = require("fs");
 const input = fs.readFileSync(0, "utf-8").trim().split("\n");
-const number = Number(input);
+const total = Number(input[0])
 
-if (number < 5) {
-    console.log(number % 3 === 0 ? 1 : -1);
-    return
+const answer = []
+for(let i = Math.floor(total/5); i >=0; i--){
+    const fiveKg = i
+    const threeKg = Math.floor((total-fiveKg*5)/3)
+    if(fiveKg * 5 + threeKg * 3 === total) answer.push(fiveKg + threeKg)
 }
 
-if (number % 5 === 0) {
-    console.log(number / 5);
-    return
-}
-
-let trial = Math.floor(Number(input) / 5);
-
-let answer = -1;
-
-while (trial >= 0) {
-    const left = number - trial * 5;
-
-    if (left % 3 === 0) {
-        answer = trial + left / 3;
-
-        trial = 0;
-        break;
-    }
-
-    trial--;
-}
-
-console.log(answer);
+console.log(answer.sort((a,b)=> a-b)[0] ?? -1)
