@@ -1,13 +1,10 @@
 const fs = require("fs");
 const input = fs.readFileSync(0, "utf-8").trim().split("\n");
-const xArr = input[1].split(' ').map(Number)
-const sortedX = [...new Set(xArr)].sort((a,b)=>a-b)
-const map = new Map();
-sortedX.map((v,i)=> map.set(v, i))
+const numArr= input[1].split(" ").map(Number)
+const sortedNumArr = [... new Set(numArr)].sort((a,b)=>a-b);
+const map = new Map(sortedNumArr.map((v,i)=>[v,i]));
 
-const answer = []
-xArr.map(v=> answer.push(map.get(v)))
-console.log(answer.join(' '))
+console.log(numArr.map(v=>map.get(v)).join(' '))
 
 // const xArr = input[1].split(' ').map(Number)
 // const sortedX = [...new Set(xArr)].sort((a,b)=>a-b)
